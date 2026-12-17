@@ -162,6 +162,13 @@ const navigationItems = [
         description: 'NEC Chapter 9 conduit/raceway fill compliance',
         priority: 'P1',
       },
+      {
+        name: 'Busbar Sizing',
+        href: '/busbar-sizing',
+        icon: CircuitBoard,
+        description: 'Cu/Al busbars — DIN 43671, IEC 61439, UL 891, short-circuit',
+        priority: 'P1',
+      },
     ]
   },
   {
