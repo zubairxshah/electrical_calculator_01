@@ -11,6 +11,11 @@ export type BusbarMaterial = 'Cu' | 'Al'
 export type AlGrade = '1350' | '6101'
 export type Finish = 'bare' | 'painted'
 export type BarsPerPhase = 'auto' | 1 | 2 | 3 | 4
+/** Thinnest bar the selector may use (mm). 5 mm = practical power busbar; 2–3 mm strips are for earthing/light duty. */
+export type MinThickness = 2 | 3 | 5 | 10
+export type BusbarUiMode = 'simple' | 'advanced'
+/** Simple mode: maximum busbar operating temperature (°C); the rise becomes maxBarTemp − ambient. */
+export type MaxBarTemp = 70 | 85 | 90 | 105
 export type Orientation = 'edgewise' | 'flatwise'
 export type Enclosure = 'open' | 'ventilated' | 'sealed'
 export type PeakMethod = 'table' | 'xr' | 'factor'
@@ -29,11 +34,14 @@ export interface BusbarInput {
   alGrade: AlGrade
   finish: Finish
   barsPerPhase: BarsPerPhase
+  minThicknessMm: MinThickness
   orientation: Orientation
   enclosure: Enclosure
   factorOverrides: { orientation?: number | null; enclosure?: number | null }
   ambient: number
   tempRise: number
+  /** Simple mode only — advanced mode uses tempRise */
+  maxBarTemp: MaxBarTemp
   altitude: number
   /** kA rms symmetrical; null = short-circuit check skipped */
   faultCurrent: number | null
@@ -236,12 +244,14 @@ export interface BusbarHistoryEntry {
 }
 
 export interface BusbarState {
+  mode: BusbarUiMode
   input: BusbarInput
   override: ArrangementOverride | null
   history: BusbarHistoryEntry[]
 }
 
 export interface BusbarActions {
+  setMode: (mode: BusbarUiMode) => void
   setField: <K extends keyof BusbarInput>(key: K, value: BusbarInput[K]) => void
   setStandard: (standard: BusbarStandard) => void
   setOverride: (override: ArrangementOverride | null) => void

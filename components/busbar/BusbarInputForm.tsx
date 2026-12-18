@@ -88,6 +88,16 @@ export default function BusbarInputForm({ input, errors, onChange }: Props) {
             onChange={(v) => onChange('barsPerPhase', v)}
           />
           <Choice
+            id="bb-min-t" label="Thinnest bar allowed" value={input.minThicknessMm}
+            options={[
+              { value: 5, label: us ? '1/4" and thicker (recommended)' : '5 mm and thicker (recommended)' },
+              { value: 10, label: us ? '3/8" and thicker' : '10 mm only' },
+              { value: 3, label: us ? '1/8" and thicker' : '3 mm and thicker' },
+              { value: 2, label: 'Any (incl. 2 mm strips)' },
+            ]}
+            onChange={(v) => onChange('minThicknessMm', v)}
+          />
+          <Choice
             id="bb-orient" label="Mounting orientation" value={input.orientation} tip={TIPS.orientation}
             options={[{ value: 'edgewise', label: 'Edge-mounted (width vertical)' }, { value: 'flatwise', label: 'Flat-mounted (width horizontal)' }]}
             onChange={(v) => onChange('orientation', v)}
@@ -129,8 +139,10 @@ export default function BusbarInputForm({ input, errors, onChange }: Props) {
         <CardHeader className="pb-3"><CardTitle className="text-base">Short-circuit &amp; geometry</CardTitle></CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <UnitField id="bb-isc" label="Short-circuit current Isc" unit="kA rms, blank = skip" nullable
+            hint="Prospective fault level at this busbar — leave blank to size on load current only"
             value={input.faultCurrent} onChange={(v) => onChange('faultCurrent', v)} error={errors.faultCurrent} tip={TIPS.adiabatic} />
-          <UnitField id="bb-t" label="Fault clearing time t" unit="s" value={input.faultDuration}
+          <UnitField id="bb-t" label="Fault duration t" unit="s" value={input.faultDuration}
+            hint="Panel rated Icw time (often 1 s), or the upstream breaker clearing time (MCCB ≈ 0.02–0.1 s)"
             onChange={(v) => onChange('faultDuration', num(v))} error={errors.faultDuration} />
           <Choice
             id="bb-peak" label="Peak factor method" value={input.peakMethod} tip={TIPS.peak}

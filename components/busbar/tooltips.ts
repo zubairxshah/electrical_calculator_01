@@ -10,6 +10,8 @@ export const TIPS = {
     'Emissivity: how well a surface radiates heat. Bare, partly oxidised copper ≈ 0.4 and aluminium ≈ 0.35; painted or matte-black bars ≈ 0.9 and run cooler at the same current.',
   deltaT:
     'Temperature rise (ΔT): bar temperature minus ambient. IEC 61439-1 limits depend on the materials touching the bar; UL 891 uses +65 °C over 40 °C ambient (+30 °C / +50 °C for unplated / plated joints).',
+  maxBarTemp:
+    'The hottest the bar may run. It is limited by what touches it: PVC cable lugs 70 °C, XLPE cables 90 °C, bolted bare or plated joints about 105 °C. A hotter room leaves less headroom, so the bar carries less current.',
   k2: 'DIN 43671 factor k2 corrects the table rating (35 °C air, 65 °C bar) to other air and bar temperatures.',
   orientation:
     'Edgewise (width vertical) bars cool best by natural convection — the DIN tables assume this. Flat-mounted bars trap heat and are derated.',

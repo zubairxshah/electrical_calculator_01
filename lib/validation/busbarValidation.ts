@@ -21,6 +21,7 @@ export const busbarInputSchema = z
     alGrade: z.enum(['1350', '6101']),
     finish: z.enum(['bare', 'painted']),
     barsPerPhase: z.union([z.literal('auto'), z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+    minThicknessMm: z.union([z.literal(2), z.literal(3), z.literal(5), z.literal(10)]),
     orientation: z.enum(['edgewise', 'flatwise']),
     enclosure: z.enum(['open', 'ventilated', 'sealed']),
     factorOverrides: z.object({
@@ -29,6 +30,7 @@ export const busbarInputSchema = z
     }),
     ambient: num('Ambient temperature').min(-10, 'Ambient must be −10 to 60 °C').max(60, 'Ambient must be −10 to 60 °C (DIN 43671 k2 range)'),
     tempRise: num('Temperature rise'),
+    maxBarTemp: z.union([z.literal(70), z.literal(85), z.literal(90), z.literal(105)]),
     altitude: num('Altitude').min(0, 'Altitude must be 0–5000 m').max(5000, 'Altitude must be 0–5000 m'),
     faultCurrent: num('Fault current').min(0.1, 'Fault current must be 0.1–200 kA').max(200, 'Fault current must be 0.1–200 kA').nullable(),
     faultDuration: num('Fault duration').min(0.01, 'Duration must be 0.01–3 s').max(3, 'Duration must be 0.01–3 s (adiabatic range)'),

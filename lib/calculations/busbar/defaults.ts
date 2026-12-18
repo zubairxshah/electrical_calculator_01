@@ -14,13 +14,17 @@ export function defaultInput(standard: BusbarStandard): BusbarInput {
     alGrade: '6101',
     finish: 'bare',
     barsPerPhase: 'auto',
+    minThicknessMm: 5,
     orientation: 'edgewise',
     enclosure: 'ventilated',
     factorOverrides: {},
     ambient: iec ? 35 : 40,
     tempRise: iec ? 35 : 65,
+    // Simple mode: same bar temperature as the advanced default (35 + 35 = 70 °C IEC, 40 + 65 = 105 °C UL)
+    maxBarTemp: iec ? 70 : 105,
     altitude: 0,
-    faultCurrent: iec ? 50 : 65,
+    // Short-circuit check is opt-in: a blanket 50 kA / 1 s default upsized small feeders (e.g. 200 A → 120 × 10).
+    faultCurrent: null,
     faultDuration: iec ? 1 : 0.5,
     peakMethod: 'table',
     xrRatio: 10,

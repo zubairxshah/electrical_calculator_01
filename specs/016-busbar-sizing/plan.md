@@ -127,7 +127,7 @@ __tests__/unit/calculations/busbar/
 | D3 | K_parallel width-dependent from DIN multi-bar data; 4 bars extrapolated [E] | The docx's flat 1.8/2.45 over-rates wide bars by up to 20 % | R3 |
 | D4 | Orientation and enclosure factors are user-editable conservative defaults [E] | No primary source available; flagged for verification | R4 |
 | D5 | Imperial sizes rated with a power-law fit to DIN data (max error 3.3 %) | No verified NEMA tables; fit exponents match Melsom–Booth | R6 |
-| D6 | Selection: minimum total area → fewer bars → narrower bar; auto bars (1–4) or fixed | FR-008 tie rule; deterministic | — |
+| D6 | **Revised 2026-12-19:** fewest bars per phase → minimum total area → narrower bar, from sizes ≥ `minThicknessMm` (default 5 mm); auto bars (1–4) or fixed. (Was: minimum area first, which picked packs like 4 × 20 × 2 for 400 A.) Short-circuit check is opt-in (`faultCurrent` default null). | User field report: results disagreed with panel practice (20 × 5 Cu ≈ 200 A+) | — |
 | D7 | Auto-upsize iterates the same ordered catalogue until ampacity, SC thermal and SC mechanical (at the entered span) all pass; flag reason(s) | FR-023 | R8, R9 |
 | D8 | Mechanical: k12 = 1, Z = n·w·t²/6 (no spacer credit), q = 1 default | Conservative; reproduces the Druseidt table | R9 |
 | D9 | R_ac/R_dc from (I_DC/I_AC)² of the DIN columns | Data-derived skin factor; no extra empirical formula | R11 |

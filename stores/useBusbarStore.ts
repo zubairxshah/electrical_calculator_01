@@ -30,7 +30,7 @@ function writeHistory(entries: BusbarHistoryEntry[]) {
 
 /** Fields that keep their value when the standard family changes (everything else resets to the family default) */
 const SHARED_FIELDS: (keyof BusbarInput)[] = [
-  'currentType', 'phaseConfig', 'designCurrent', 'material', 'alGrade', 'finish', 'barsPerPhase', 'orientation',
+  'currentType', 'phaseConfig', 'designCurrent', 'material', 'alGrade', 'finish', 'barsPerPhase', 'minThicknessMm', 'orientation',
   'enclosure', 'factorOverrides', 'altitude', 'faultCurrent', 'faultDuration', 'peakMethod', 'xrRatio', 'peakFactor',
   'finalScTemp', 'phaseSpacing', 'supportSpan', 'beamType', 'plasticFactor', 'yieldStrength', 'neutralPct', 'runLength',
   'powerFactor', 'alDensityLimit', 'impulseVoltage',
@@ -39,9 +39,12 @@ const SHARED_FIELDS: (keyof BusbarInput)[] = [
 export const useBusbarStore = create<BusbarState & BusbarActions>()(
   persist(
     (set, get) => ({
+      mode: 'simple',
       input: defaultInput('IEC'),
       override: null,
       history: [],
+
+      setMode: (mode) => set({ mode, override: null }),
 
       setField: (key, value) => set({ input: { ...get().input, [key]: value }, override: get().override }),
 
@@ -97,12 +100,16 @@ export const useBusbarStore = create<BusbarState & BusbarActions>()(
     }),
     {
       name: 'electromate-busbar',
-      version: 1,
-      partialize: (s) => ({ input: s.input, override: s.override }),
+      // v2 (2026-12-19): short-circuit check became opt-in and minThicknessMm was added — older saved
+      // inputs carried a 50 kA / 1 s fault that silently upsized every result, so they are reset.
+      version: 2,
+      migrate: () => ({}),
+      partialize: (s) => ({ mode: s.mode, input: s.input, override: s.override }),
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<BusbarState>
         return {
           ...current,
+          mode: p.mode ?? current.mode,
           input: p.input ? { ...defaultInput(p.input.standard ?? 'IEC'), ...p.input } : current.input,
           override: p.override ?? null,
         }

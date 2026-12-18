@@ -12,11 +12,11 @@ const exampleB = (patch: Partial<BusbarInput> = {}): BusbarInput => exampleA({
 const codes = (r: ReturnType<typeof calculateBusbar>) => r.alerts.map((a) => a.code)
 
 describe('calculateBusbar — US1 sizing', () => {
-  it('Example A: 3 × 50 × 5 Cu, every factor carries a reference, SC not checked', () => {
+  it('Example A: 1 × 80 × 10 Cu (fewest bars first), every factor carries a reference, SC not checked', () => {
     const r = calculateBusbar(exampleA())
     expect(r.noSolution).toBe(false)
-    expect(r.recommended!.arrangement.size.id).toBe('m-50x5')
-    expect(r.recommended!.arrangement.n).toBe(3)
+    expect(r.recommended!.arrangement.size.id).toBe('m-80x10')
+    expect(r.recommended!.arrangement.n).toBe(1)
     expect(r.recommended!.factors.length).toBeGreaterThanOrEqual(7)
     r.recommended!.factors.forEach((f) => expect(f.reference).not.toBe(''))
     expect(r.shortCircuit!.checked).toBe(false)
@@ -122,13 +122,13 @@ describe('calculateBusbar — US4 auxiliary wiring', () => {
 })
 
 describe('compareMaterials — US5', () => {
-  it('Example A/E: Cu 3 × 50 × 5 vs Al 3 × 60 × 5', () => {
+  it('Example A/E: Cu 1 × 80 × 10 vs Al 1 × 120 × 10', () => {
     const c = compareMaterials(exampleA())
-    expect(c.cu.recommended!.arrangement.size.id).toBe('m-50x5')
-    expect(c.al.recommended!.arrangement.size.id).toBe('m-60x5')
-    expect(c.al.recommended!.arrangement.n).toBe(3)
-    expect(massPerMetre(c.cu.recommended!, 'Cu')).toBeCloseTo(3 * 2.23, 9)
-    expect(massPerMetre(c.al.recommended!, 'Al')).toBeCloseTo(3 * 0.81, 9)
+    expect(c.cu.recommended!.arrangement.size.id).toBe('m-80x10')
+    expect(c.al.recommended!.arrangement.size.id).toBe('m-120x10')
+    expect(c.al.recommended!.arrangement.n).toBe(1)
+    expect(massPerMetre(c.cu.recommended!, 'Cu')).toBeCloseTo(7.12, 9)
+    expect(massPerMetre(c.al.recommended!, 'Al')).toBeCloseTo(3.24, 9)
   })
   it('mass for imperial bars from density', () => {
     const r = calculateBusbar({ ...defaultInput('US'), designCurrent: 2000, phaseConfig: '3P', faultCurrent: null })
