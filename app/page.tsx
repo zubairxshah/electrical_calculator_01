@@ -187,6 +187,18 @@ const calculatorCards: CalculatorCard[] = [
     tags: ['NEC', 'conduit', 'raceway', 'fill'],
   },
   {
+    id: 'busbar-sizing',
+    title: 'Busbar Sizing',
+    description: 'Copper and aluminium busbars for LV panels: DIN 43671 ratings, IEC 61439-1 / UL 891 temperature rise, IEC 60865-1 short-circuit withstand and support spacing.',
+    icon: 'circuitboard',
+    href: '/busbar-sizing',
+    priority: 'P1',
+    status: 'active',
+    category: 'Design & Installation',
+    isNew: true,
+    tags: ['IEC 61439', 'UL 891', 'busbar', 'DIN 43671'],
+  },
+  {
     id: 'solar',
     title: 'Solar Array Sizer',
     description: 'Design solar panel arrays for off-grid and grid-tied systems.',
